@@ -1,0 +1,53 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #000; color: #fff; font-family: Arial, sans-serif; }
+.sidebar { position: fixed; inset: 0 auto 0 0; width: 220px; padding: 25px 12px; display: flex; flex-direction: column; gap: 6px; border-right: 1px solid #333; overflow-y: auto; background: #000; z-index: 5; }
+.brand { font: italic bold 26px Georgia, serif; padding: 0 12px 20px; }
+.sidebar a { display: flex; align-items: center; gap: 16px; padding: 12px; border-radius: 8px; color: #fff; text-decoration: none; }
+.sidebar a:hover { background: #1a1a1a; }
+.sidebar i { width: 24px; text-align: center; font-size: 20px; }
+.sidebar .more { margin-top: auto; }
+main { margin-left: 220px; padding: 20px 12px; }
+.stories, .post { width: 100%; max-width: 470px; margin: 0 auto 20px; }
+.stories { display: flex; gap: 14px; overflow-x: auto; padding-bottom: 12px; border-bottom: 1px solid #333; }
+.story { flex: 0 0 66px; text-align: center; font-size: 11px; cursor: pointer; }
+.story img { width: 66px; height: 66px; border-radius: 50%; object-fit: cover; border: 2px solid #c13584; padding: 2px; }
+.story.seen img { border-color: #444; }
+.story p { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.post { border-bottom: 1px solid #333; padding-bottom: 14px; font-size: 14px; }
+.post header { display: flex; align-items: center; gap: 10px; padding: 8px 0; }
+.post header img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
+.post-img { display: block; width: 100%; max-height: 585px; object-fit: contain; background: #111; border-radius: 6px; user-select: none; }
+.actions { display: flex; gap: 16px; padding: 10px 0; }
+.actions button { background: none; border: 0; color: #fff; font-size: 22px; cursor: pointer; }
+.actions .save { margin-left: auto; }
+.actions .liked { color: #ff3040; }
+.likes { font-weight: bold; margin-bottom: 6px; }
+.comments { list-style: none; margin-top: 6px; }
+.comments li { margin-top: 4px; }
+.add-comment { display: flex; margin-top: 8px; }
+.add-comment input { flex: 1; min-width: 0; background: none; border: 0; color: #fff; padding: 6px 0; }
+.add-comment button { background: none; border: 0; color: #4599ff; cursor: pointer; }
+@media (max-width: 900px) {
+  .sidebar { width: 72px; }
+  .sidebar span, .sidebar .brand { display: none; }
+  main { margin-left: 72px; }
+}
+@media (max-width: 600px) {
+  .sidebar { inset: auto 0 0 0; width: 100%; flex-direction: row; justify-content: space-around; padding: 4px; border: 0; border-top: 1px solid #333; }
+  .sidebar .extra { display: none; }
+  main { margin-left: 0; padding-bottom: 70px; }
+}
+.viewer { position: fixed; inset: 0; z-index: 10; background: #000e; display: flex; align-items: center; justify-content: center; }
+.viewer[hidden] { display: none; }
+.frame { position: relative; width: min(420px, 100%); height: min(90vh, 750px); background: #111; border-radius: 10px; overflow: hidden; }
+.frame img { width: 100%; height: 100%; object-fit: contain; }
+.bar { position: absolute; top: 8px; left: 10px; right: 10px; height: 3px; background: #555; }
+.bar div { height: 100%; width: 0; background: #fff; }
+.bar div.run { animation: fill 5s linear forwards; }
+@keyframes fill { to { width: 100%; } }
+.frame b { position: absolute; top: 24px; left: 14px; text-shadow: 0 0 4px #000; }
+.viewer button { position: absolute; background: #0008; color: #fff; border: 0; width: 38px; height: 38px; border-radius: 50%; font-size: 22px; cursor: pointer; z-index: 1; }
+.frame .close { top: 16px; right: 10px; }
+.frame .prev { left: 8px; top: 50%; }
+.frame .next { right: 8px; top: 50%; }
+.toast { position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%); background: #262626; padding: 10px 18px; border-radius: 8px; z-index: 11; }
